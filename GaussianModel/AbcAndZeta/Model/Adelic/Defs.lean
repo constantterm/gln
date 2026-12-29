@@ -7,7 +7,6 @@ noncomputable section
 
 variable {K : Type} [Field K] [NumberField K]
 
--- Alpöge–Anonymous–Claude's cheekily-named Nov. 2026 "Number Theory of Everything"
 variable (K) in
 structure AdelicModel extends GaussianModel K where
   [isGenerated : toGaussianModel.IsGenerated]
