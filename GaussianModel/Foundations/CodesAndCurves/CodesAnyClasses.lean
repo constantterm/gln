@@ -140,7 +140,7 @@ theorem derived {G : Family Z} (d : Family.Derived ⟨L, c.A⟩ G) : ∃ c' : An
 variable {𝒰 : Ultrafilter ℕ} (Λ : ModelUltralimit 𝒰 (fun _ => L) (fun _ => 1) L') {A : Z → L'.Sub Unit} (t : ∀ z, Λ.To (fun _ => c.A z) (A z))
 
 theorem on_limit {S : Set Site} (s : S.Countable) {X : ℕ → L.Sub Unit} {Y} (t : Λ.To X Y) (o : ∀ n, On S (X n)) : On S Y :=
-  (on_iff s).2 fun g hg => ((Λ.to_perm g t).congr (.of_forall fun n => On.fixed (o n) hg)).unique t
+  Λ.on_of_to t o
 
 include t
 
