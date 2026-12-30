@@ -1,8 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.RamifiedPlaces.DeepRestriction
-import ArtinConjecture.GaloisFields.Statements.ConverseTheorem.SystemExistence
-import ArtinConjecture.GaloisFields.PadicGroups.EllipticRepresentations.InducingCharacter
-set_option autoImplicit false
-noncomputable section
-namespace ArtinGalois.LevelConductorBound
-def ConductorBoundOfLevel : Prop := ArtinGalois.AutomorphicAnalyticInputs.LocalComponentsExistUnique₂ → ArtinGalois.BaseChangeLemmaOfInputs.SpanLoc → ArtinGalois.AutomorphicAnalyticInputs.LevCond → ArtinGalois.EllipticWhittakerLocal.EllipticGaloisEpsilonConductor → ArtinGalois.DeepLocalFacts.MemberConductorBound
-end ArtinGalois.LevelConductorBound

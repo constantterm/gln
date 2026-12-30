@@ -1,6 +1,0 @@
-import Functoriality.SmallRank.PadicGroups.JacquetExponents.TemperedBound
-import Functoriality.SmallRank.Assembly.RamanujanSelbergGL2.FromCohomology
-import Functoriality.SmallRank.PadicGroups.LocalLanglands.MainTheorems
-namespace RamanujanSelberg
-theorem jacB : JacquetTemperedCasselmanBound := TemperedCasselmanBound₂.jacquetTemperedCasselmanBound_of_supercuspidalCorrespondence (GT.smfCoh LocalLanglandsCorrespondence.Top.coh) LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal
-end RamanujanSelberg

@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.ZetaCocycle.CocycleHypotheses
-import ArtinConjecture.GaloisFields.Assembly.ZetaCocycle.Conclusion
-import ArtinConjecture.GaloisFields.AutomorphicForms.ShuffleProductCycle.Main
-import ArtinConjecture.GaloisFields.Analysis.HolomorphicSmooth.Main
-import ArtinConjecture.GaloisFields.Analysis.ThetaSeries.RayIntegralClosed
-theorem ArtinGalois.ZA.secondCyclePairing_holds : ArtinGalois.ZA.LinearConeReplacementHypothesis :=
-  ArtinGalois.QuotientStokesForms.cyc2H_holds ArtinGalois.QuotientStokesForms.holoC_holds ArtinGalois.ZA.tool ArtinGalois.Z.theta_decay_at_infinity_holds ArtinGalois.Z.thetaDecayAtZero_holds ArtinGalois.Z.t2_holds ArtinGalois.ZA.pullS

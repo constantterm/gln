@@ -1,4 +1,0 @@
-module
-
-public import AbcConjecture.Foundations.HadamardValuedLattices.Subquotients
-public import AbcConjecture.Foundations.Preliminaries.DefinableSubmodules.RelativeLengthBasic

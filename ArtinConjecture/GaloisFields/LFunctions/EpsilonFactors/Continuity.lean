@@ -1,4 +1,0 @@
-import ArtinConjecture.GaloisFields.LFunctions.EpsilonFactors.ContinuityAllPlaces
-set_option autoImplicit false
-
-theorem ArtinGalois.AutomorphicHeckeAnalysis.EpsilonContinuityPieces.epsContJ_holds : ArtinGalois.AutomorphicHeckeAnalysis.EpsilonContinuityPieces.EpsContJ := ArtinGaloisProofs.EpsilonContinuity.main

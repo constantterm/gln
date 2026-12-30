@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.GammaFactors.GammaIdentity
-import ArtinConjecture.GaloisFields.LFunctions.FamilyFunctionalEquation.GammaIdentityProduct
-set_option autoImplicit false
-
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Tf.xGamId2_holds : ArtinGalois.AutomorphicHeckeAnalysis.Tf.XGamId2 := by
-  unfold ArtinGalois.AutomorphicHeckeAnalysis.Tf.XGamId2 ArtinGalois.AutomorphicHeckeAnalysis.Tf.GamId2
-  exact ArtinGaloisProofs.ArchimedeanGammaIdentity.gammaIdentityOffZeros_holds

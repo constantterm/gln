@@ -1,6 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.SpectralDecomposition.JointSpectralRepresentation
-import ArtinConjecture.GaloisFields.Statements.SpectralDecomposition.FibreFamily
-set_option autoImplicit false
-namespace ArtinGalois.ConditionalImplications
-def FibrewiseOfMeasurableFibreFamily : Prop := ArtinGalois.AutomorphicHeckeAnalysis.FibreFamily.MeasurableFibreFamilyExists → ArtinGalois.AutomorphicHeckeAnalysis.FibreFamily.FibreHeckeEigenvalues → ArtinGalois.AutomorphicHeckeAnalysis.Kx.FibrewiseOfVolumeGrowth
-end ArtinGalois.ConditionalImplications

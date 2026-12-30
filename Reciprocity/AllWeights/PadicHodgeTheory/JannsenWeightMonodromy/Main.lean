@@ -1,8 +1,0 @@
-import Reciprocity.AllWeights.PadicHodgeTheory.DeRhamComparison.Main
-import Reciprocity.AllWeights.Assembly.WeightMonodromy.JannsenFromDeRham
-
-namespace ReciprocityAllWeights.EtaleCohomologyOfVarieties
-
-theorem jannsenWeightMonodromy : JannsenWeightMonodromy := jannsenWeightMonodromy_of cohomologyIsDeRham
-
-end ReciprocityAllWeights.EtaleCohomologyOfVarieties

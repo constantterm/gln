@@ -1,6 +1,0 @@
-import ArtinConjecture.GaloisFields.RealGroups.OrbitDecay.Assembly
-set_option autoImplicit false
-
-theorem ArtinGalois.EllipticWhittakerLocal.derivativeDecayOfReproducing_holds : ArtinGalois.EllipticWhittakerLocal.DerivativeDecayOfReproducing := by
-  unfold ArtinGalois.EllipticWhittakerLocal.DerivativeDecayOfReproducing
-  exact ArtinGaloisProofs.SmoothKernelIntegral.main

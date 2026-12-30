@@ -1,1 +1,0 @@
-import GaussianModel.QuaternionForms.Disc.Kernel.ResidueField

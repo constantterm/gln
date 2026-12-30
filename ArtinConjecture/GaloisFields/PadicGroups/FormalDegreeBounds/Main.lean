@@ -1,4 +1,0 @@
-import ArtinConjecture.GaloisFields.PadicGroups.FormalDegreeBounds.FiniteValues
-set_option autoImplicit false
-
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Mz.xBv_holds : ArtinGalois.AutomorphicHeckeAnalysis.Mz.XBv := ArtinGaloisProofs.SplitPlacesMass.xBv_of ArtinGaloisProofs.SplitPlacesMass.supercuspidalSchurConstantBound_holds

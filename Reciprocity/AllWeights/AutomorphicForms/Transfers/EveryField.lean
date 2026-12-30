@@ -1,4 +1,0 @@
-import Reciprocity.AllWeights.AutomorphicForms.Transfers.EveryFieldConditional
-import ArtinConjecture.AllFields.EveryField.Main
-
-theorem ReciprocityAllWeights.exactInductionAndTransfers_holds : ReciprocityAllWeights.ExactInductionAndTransfers := ReciprocityAllWeights.transferHypotheses_of_everyFieldStatement ArtinAllFields.EF.heads.2

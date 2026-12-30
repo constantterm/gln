@@ -1,5 +1,0 @@
-import ArtinConjecture.GaloisFields.LFunctions.ConverseNiceness.Defs
-set_option autoImplicit false
-namespace ArtinGalois.ConditionalReductions
-def NNiceK : Prop := ArtinGaloisProofs.ConverseTheoremNiceness.TwistP → ArtinGaloisProofs.ConverseTheoremNiceness.EulerProductExtension → ArtinGaloisProofs.ConverseTheoremNiceness.PhragmenLindelofGrowth₂ → ArtinGalois.ConverseCentralCharacter.TwistedFunctionalEquationModelForm
-end ArtinGalois.ConditionalReductions

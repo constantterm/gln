@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.LFunctions.ArchimedeanParameters.MaximalWeight
-set_option autoImplicit false
-noncomputable section
-
-theorem ArtinGalois.FamilyConductorBounds.archimedeanBoundOfGammaFactor_holds : ArtinGalois.FamilyConductorBounds.ArchimedeanBoundOfGammaFactor := by
-  unfold ArtinGalois.FamilyConductorBounds.ArchimedeanBoundOfGammaFactor
-  exact ArtinGaloisProofs.infBC.of_gam

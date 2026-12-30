@@ -1,2 +1,0 @@
-import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData.LayersAndProbes
-import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData.Representation

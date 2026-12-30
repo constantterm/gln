@@ -1,2 +1,0 @@
-import GaussianModel.QuaternionForms.Cone.ExplicitFormula.Formula
-import GaussianModel.QuaternionForms.Cone.ExplicitFormula.MutuallySingular

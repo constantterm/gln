@@ -1,4 +1,0 @@
-import ArtinConjecture.GaloisFields.GaloisRepresentations.CharacterMultiplicities.Descent
-set_option autoImplicit false
-
-theorem ArtinGalois.CharacterMultiplicity.parameterLemmaOfMultiplicities_holds₂ : ArtinGalois.CharacterMultiplicity.ParameterLemmaOfMultiplicities := ArtinGaloisProofs.LocalParameterComposite.parameterLemmaOfMultiplicities_holds

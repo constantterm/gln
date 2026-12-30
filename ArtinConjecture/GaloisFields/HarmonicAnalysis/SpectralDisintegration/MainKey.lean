@@ -1,9 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.ConditionalForms.Part05
-import ArtinConjecture.GaloisFields.HarmonicAnalysis.SpectralDisintegration.MomentProblemKey
-set_option autoImplicit false
-
-theorem ArtinGalois.ConditionalImplications.weakEigenfunctionOfSphericalClosure_holds : ArtinGalois.ConditionalImplications.WeakEigenfunctionOfSphericalClosure := by
-  unfold ArtinGalois.ConditionalImplications.WeakEigenfunctionOfSphericalClosure
-  intro hI
-  exact ArtinGaloisProofs.SpectralDisintegrationKey.j_of hI ArtinGaloisProofs.SpectralDisintegrationKey.kjRopW
-    (ArtinGaloisProofs.SpectralDisintegrationKey.symmetricOperatorSpectralRep_of ArtinGaloisProofs.SpectralDisintegrationKey.kjMom ArtinGaloisProofs.SpectralDisintegrationKey.kjExt)

@@ -1,6 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.LocalConstants.Propositions
-import ArtinConjecture.GaloisFields.Statements.BaseChange.ArtinInduction
-set_option autoImplicit false
-namespace ArtinGalois.ConditionalReductions
-def ArtinOperationsReduction : Prop := ArtinGalois.ArtinFamilyInduction.ArtinInductionCompatibility → ArtinGalois.EN.ArtinOperationsReduction
-end ArtinGalois.ConditionalReductions

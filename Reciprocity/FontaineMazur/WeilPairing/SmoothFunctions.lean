@@ -1,2 +1,0 @@
-import Reciprocity.FontaineMazur.WeilPairing.SmoothFunctions.Plateau
-import Reciprocity.FontaineMazur.WeilPairing.SmoothFunctions.Convolution

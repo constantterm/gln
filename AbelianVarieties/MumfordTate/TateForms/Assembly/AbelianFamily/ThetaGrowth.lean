@@ -1,6 +1,0 @@
-import AbelianVarieties.MumfordTate.TateForms.Analysis.ThetaGrowth.CauchyEstimate
-import AbelianVarieties.MumfordTate.TateForms.Analysis.ThetaGrowth.FourierWithParameters
-import AbelianVarieties.MumfordTate.TateForms.Analysis.ThetaGrowth.QuasiPeriodicity
-import AbelianVarieties.MumfordTate.TateForms.Analysis.ThetaGrowth.QuadraticGrowth
-import AbelianVarieties.MumfordTate.TateForms.Analysis.ThetaGrowth.Band
-import AbelianVarieties.MumfordTate.TateForms.Analysis.ThetaGrowth.Characters

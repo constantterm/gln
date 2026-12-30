@@ -1,8 +1,0 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.VirtuallySolubleAction.CocyclePaths.Reduction.Part01
-import AnabelianGeometry.ProPGrothendieckConjecture.VirtuallySolubleAction.BoundedFunctions.SplittingUniqueness.TrivialStepRank
-
-noncomputable section
-namespace ProPGrothendieck.VirtuallySolubleAction
-open AbsoluteGrothendieck AbsoluteGrothendieck.SecondMomentDistributions ProPGrothendieck.IR Filter Topology
-theorem complete_curve_orbits_holds : NoCommonConstituentGeneralPairs := DO_of_TV trivialStepCharacterConstant_holds
-end ProPGrothendieck.VirtuallySolubleAction

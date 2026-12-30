@@ -1,6 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.SpectralMembers.PeriodImpliesMember
-import ArtinConjecture.GaloisFields.Statements.SpectralMembers.ComponentsAtRamifiedPlaces
-set_option autoImplicit false
-namespace ArtinGalois.ConditionalImplications
-def LocalComponentsOfIsoAndSmooth : Prop := ArtinGalois.AutomorphicHeckeAnalysis.ThetaLocalComponents.ThetaComponentIso → ArtinGalois.AutomorphicHeckeAnalysis.ThetaLocalComponents.ThetaComponentSmooth → ArtinGalois.AutomorphicHeckeAnalysis.HasSobolevSmoothness.ThetaComponentsAtSOfInputs
-end ArtinGalois.ConditionalImplications

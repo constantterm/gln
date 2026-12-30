@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.ConverseTheorem.TestPolynomialMeanBound
-import ArtinConjecture.GaloisFields.Analysis.MaximumPrinciple.SeparatedPolydisc
-set_option autoImplicit false
-
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Pl.maximumPrincipleInput_holds : ArtinGalois.AutomorphicHeckeAnalysis.Pl.MaximumPrincipleInput := by
-  unfold ArtinGalois.AutomorphicHeckeAnalysis.Pl.MaximumPrincipleInput ArtinGalois.AutomorphicHeckeAnalysis.Pl.MultivariableMaximumPrinciple
-  exact ArtinGaloisProofs.SeparatedMaximumPrinciple.multivariableMaximumPrinciple_main

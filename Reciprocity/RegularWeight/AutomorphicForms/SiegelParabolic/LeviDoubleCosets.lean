@@ -1,8 +1,0 @@
-import Reciprocity.RegularWeight.AutomorphicForms.SiegelParabolic.LeviEmbedding
-import Reciprocity.RegularWeight.AutomorphicForms.SiegelParabolic.DoubleCosetLemma
-import Reciprocity.RegularWeight.AutomorphicForms.UnitaryLevels.LeviSectionComponents
-
-namespace Classicality
-theorem LeviDoubleCosetTheorem.leviDoubleCosets_holds : IntegralDuality.PlaceTransportTheta.DcL :=
-  LeviDoubleCosetStatements.leviDoubleCosets_of_local IntegralDuality.saJ LeviPermutationMatrix.prmL_holds LeviEmbeddingLevelMembership.leviMemLevelIff_holds LeviEmbeddingFactorization.iwahoriFactorization_holds LeviEmbeddingConjugation.leviNormalizerMonoid_holds
-end Classicality

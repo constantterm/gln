@@ -1,4 +1,0 @@
-import Motives.AbelianVarieties.Weights.Representation.SquareRootCancellation
-import Motives.AbelianVarieties.Weights.Representation.IndependenceOverRationals
-import Motives.AbelianVarieties.Weights.Representation.JordanHolder
-import Motives.AbelianVarieties.Weights.Representation.SchurFunctors

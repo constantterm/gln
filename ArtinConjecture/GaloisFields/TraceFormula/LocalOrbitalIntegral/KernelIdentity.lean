@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.SpectralDecomposition.MeasurableFibreFamily
-import ArtinConjecture.GaloisFields.HarmonicAnalysis.SpectralFibres.FibreEquationKey
-set_option autoImplicit false
-
-theorem ArtinGalois.AutomorphicHeckeAnalysis.FibreFamily.measurableFibreFamilyStatement_holds : ArtinGalois.AutomorphicHeckeAnalysis.FibreFamily.MeasurableFibreFamilyStatement := by
-  unfold ArtinGalois.AutomorphicHeckeAnalysis.FibreFamily.MeasurableFibreFamilyStatement
-  exact ArtinGaloisProofs.SmoothingAdjointKey.kfVer

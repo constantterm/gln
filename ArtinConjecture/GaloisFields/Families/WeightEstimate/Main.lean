@@ -1,5 +1,0 @@
-import ArtinConjecture.GaloisFields.Families.WeightEstimate.FromSmallBall
-import ArtinConjecture.GaloisFields.Families.WeightEstimate.HaarSmallBall
-set_option autoImplicit false
-
-theorem ArtinGalois.BaseChangeLemmaOfInputs.jWtE_holds : ArtinGalois.BaseChangeLemmaOfInputs.JWtE := ArtinGaloisProofs.TraceWeightEstimate.weightEstimate_of_haarSmall ArtinGaloisProofs.TraceWeightEstimate.haarSmall

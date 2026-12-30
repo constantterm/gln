@@ -1,9 +1,0 @@
-import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.IndexBoundAssembly
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-noncomputable section
-namespace ArtinAllFieldsProofs.EligibleFormCount.Count
-
-theorem congruentEigenvectorBound_holds : CongruentEigenvectorBound := congruentEigenvectorBound_holds'
-
-end ArtinAllFieldsProofs.EligibleFormCount.Count

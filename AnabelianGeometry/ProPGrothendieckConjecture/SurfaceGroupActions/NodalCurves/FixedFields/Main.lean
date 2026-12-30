@@ -1,7 +1,0 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.NodalCurves.FixedFields.Part01
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.NodalCurves.FixedFields.Part02
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.NodalCurves.FixedFields.Part03
-
-namespace ProPGrothendieck.NodalCurveReduction
-theorem loc_holds₂ : ComponentQuotient := loc_join loc_one loc_two loc_three
-end ProPGrothendieck.NodalCurveReduction

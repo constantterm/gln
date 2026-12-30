@@ -1,5 +1,0 @@
-import ArtinConjecture.GaloisFields.LFunctions.EpsilonFactors.Transport
-set_option autoImplicit false
-noncomputable section
-
-theorem ArtinGalois.AutomorphicHeckeAnalysis.EpsilonParameterInputs.epsParT2_holds : ArtinGalois.AutomorphicHeckeAnalysis.EpsilonParameterInputs.EpsParT2 := ArtinGaloisProofs.EpsilonPartCongruence.main

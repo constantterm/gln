@@ -1,3 +1,0 @@
-import GaussianModel.QuaternionForms.Specialisation.Place.EntireBases
-import GaussianModel.QuaternionForms.Specialisation.Place.Types
-import GaussianModel.QuaternionForms.Specialisation.Place.Compactness

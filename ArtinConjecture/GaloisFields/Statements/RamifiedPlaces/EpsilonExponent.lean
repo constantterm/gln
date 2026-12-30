@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.RamifiedPlaces.StepConductor
-import ArtinConjecture.GaloisFields.Statements.RankinSelberg.Unitarity
-set_option autoImplicit false
-noncomputable section
-namespace ArtinGalois.EpsilonExponentBound
-def ExponentBoundOfEpsilonShape : Prop := ArtinGalois.DualConjugateEpsilonShape.EpsShape → ArtinGalois.StepConductorPieces.ConductorBoundOfGammaFactors
-end ArtinGalois.EpsilonExponentBound

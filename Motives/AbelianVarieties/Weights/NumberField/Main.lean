@@ -1,1 +1,0 @@
-import Motives.AbelianVarieties.Weights.NumberField.SumOverPlaces

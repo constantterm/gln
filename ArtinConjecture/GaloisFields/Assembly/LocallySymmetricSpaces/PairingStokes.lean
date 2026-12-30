@@ -1,5 +1,0 @@
-import ArtinConjecture.GaloisFields.Topology.PoincareDuality.PairingStokes
-import ArtinConjecture.GaloisFields.Assembly.ZetaCocycle.KernelFormIntegral
-set_option autoImplicit false
-
-theorem ArtinGalois.CyclePoincareDualitySplit.pairStokes_holds : ArtinGalois.CyclePoincareDualitySplit.PairStokes := ArtinGalois.PairStokesFromDivergence.pairStokesJ_holds ArtinGalois.ZA.divD

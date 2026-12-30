@@ -1,9 +1,0 @@
-import Functoriality.SmallRank.GaloisRepresentations.TaylorWilesSystems.ResidualAugmentation
-import Functoriality.SmallRank.GaloisRepresentations.Patching.FromGaloisCohomology
-import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.MainTheorem
-
-namespace AutomorphyLifting.E
-theorem sysTMain : TaylorWilesSystemsExist₄ :=
-  LR.taylorWilesSystemsExist₅ _root_.TameTaylorWilesSystems.T.formsFreeBaseChange_holds _root_.TameTaylorWilesSystems.T.localisationIdempotentBaseChange₂ _root_.TameTaylorWilesSystems.h1 _root_.TameTaylorWilesSystems.h2 _root_.TameTaylorWilesSystems.tW _root_.TameTaylorWilesSystems.T.rc
-    _root_.PolarisedDeformation.D.hMext
-end AutomorphyLifting.E

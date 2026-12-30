@@ -1,8 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.TestFunctions.NormalizingTranslation
-import ArtinConjecture.GaloisFields.Statements.UnramifiedFamilies.SatakeExpansions
-import ArtinConjecture.GaloisFields.Statements.UnramifiedFamilies.WhittakerFamily
-import ArtinConjecture.GaloisFields.Statements.CompactMeans.Normalised
-set_option autoImplicit false
-namespace ArtinGalois.ConditionalImplications
-def LocalOutsideSplitOfSatake : Prop := ArtinGalois.AutomorphicHeckeAnalysis.SatM.SatakeExpansionSymmetricMonomial → ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedFamilySplitPlace.UnramifiedWhittakerFamily → ArtinGalois.AutomorphicHeckeAnalysis.HeckeMeanIdentity.KMean0T → ArtinGalois.AutomorphicHeckeAnalysis.Sx.LocalOutsideSplitNormalisedClaim
-end ArtinGalois.ConditionalImplications

@@ -1,6 +1,0 @@
-import ArtinConjecture.GaloisFields.AutomorphicForms.CuspFormLift.Assembly
-import ArtinConjecture.GaloisFields.AutomorphicForms.CuspFormLift.Conductor
-set_option autoImplicit false
-
-theorem ArtinGalois.AutomorphicHeckeAnalysis.CuspFormLiftPremises.cuspFormLiftOfPremises_holds : ArtinGalois.AutomorphicHeckeAnalysis.CuspFormLiftPremises.CuspFormLiftOfPremises :=
-  ArtinGaloisProofs.FixedVectorLift.cuspFormLiftOfPremises_of ArtinGalois.AutomorphicHeckeAnalysis.CuspFormCharacterConductor.twistConductorExponentBound_holds

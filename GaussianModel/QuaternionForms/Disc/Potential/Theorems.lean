@@ -1,2 +1,0 @@
-import GaussianModel.QuaternionForms.Disc.Potential.Translation
-import GaussianModel.QuaternionForms.Disc.Potential.Harnack

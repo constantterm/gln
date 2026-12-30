@@ -1,8 +1,0 @@
-import Reciprocity.AllWeights.Assembly.MainTheorems.PeriodRingsAndGalois
-import Reciprocity.AllWeights.Assembly.MainTheorems.AllTransferTheorems
-import Reciprocity.AllWeights.AutomorphicForms.Transfers.EveryPlace
-import Reciprocity.AllWeights.Assembly.WeightMonodromy.SmoothProjectiveVarieties
-import Reciprocity.AllWeights.Assembly.WeightMonodromy.DelignePadicFields
-import Reciprocity.LocalLanglands.Compatibility.EveryGroup
-import Reciprocity.LocalLanglands.Compatibility.ExistenceOfDatum
-import Reciprocity.LocalLanglands.Compatibility.LocalGlobal

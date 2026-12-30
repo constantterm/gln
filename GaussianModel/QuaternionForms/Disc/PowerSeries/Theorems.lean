@@ -1,3 +1,0 @@
-import GaussianModel.QuaternionForms.Disc.PowerSeries.SeveralVariables.Tower
-import GaussianModel.QuaternionForms.Disc.PowerSeries.SeveralVariables.Continuity
-import GaussianModel.QuaternionForms.Disc.PowerSeries.Measure.Theorems

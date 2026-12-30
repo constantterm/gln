@@ -1,9 +1,0 @@
-import AnabelianGeometry.GrothendieckTeichmuller.ProfiniteGroups.CompletionLemmas.Positive
-import AnabelianGeometry.GrothendieckTeichmuller.ProfiniteGroups.CompletionLemmas.FixedPart03
-
-namespace PadicSections.GrothendieckTeichmullerTheory
-namespace FreeProfiniteGroupLemmas
-theorem pos : VariationPositivity := pos_proof
-theorem fxd : FixedDiscreteCore := fixed_discrete_core_of_pos pos_proof
-end FreeProfiniteGroupLemmas
-end PadicSections.GrothendieckTeichmullerTheory

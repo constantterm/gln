@@ -1,3 +1,0 @@
-import AnabelianGeometry.TeichmullerForms.Moduli.Nodal.Etale
-import AnabelianGeometry.TeichmullerForms.Moduli.Nodal.Quadratic
-import AnabelianGeometry.TeichmullerForms.Moduli.Nodal.Smooth

@@ -1,5 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.LocalMeans.SpecialWhittakerFunctions
-set_option autoImplicit false
-namespace ArtinGalois.AutomorphicHeckeAnalysis.LocalUniquenessOfSpecial
-def LocUniqQ : Prop := ArtinGalois.AutomorphicHeckeAnalysis.SpecialWhittakerExistence.SpecEx → ArtinGalois.AutomorphicHeckeAnalysis.LocalUniquenessRestated.LocUniqP
-end ArtinGalois.AutomorphicHeckeAnalysis.LocalUniquenessOfSpecial

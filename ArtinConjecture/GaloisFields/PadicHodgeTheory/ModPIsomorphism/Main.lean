@@ -1,8 +1,0 @@
-import ArtinConjecture.GaloisFields.PadicHodgeTheory.FrobeniusAnnulus.MapToDeRham
-import ArtinConjecture.GaloisFields.PadicHodgeTheory.ModPIsomorphism.TorsionFree
-set_option autoImplicit false
-
-theorem ArtinGalois.PadicHodgeTateDualityStatements.annulusQuotModPIsoCircleAllPrimes_holds : ArtinGalois.PadicHodgeTateDualityStatements.AnnulusQuotModPIsoCircleAllPrimes := by
-  unfold ArtinGalois.PadicHodgeTateDualityStatements.AnnulusQuotModPIsoCircleAllPrimes
-  intro q _
-  exact ArtinGaloisProofs.annulusQuotModPIsoCircle_holds.main

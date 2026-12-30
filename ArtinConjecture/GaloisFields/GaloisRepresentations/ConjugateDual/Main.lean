@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.GaloisRepresentations.ConjugateDual.GaloisConjugate
-set_option autoImplicit false
-noncomputable section
-
-theorem ArtinGalois.ConditionalImplications.familySystemOfConductorRestriction_holds : ArtinGalois.ConditionalImplications.FamilySystemOfConductorRestriction :=
-  ArtinGaloisProofs.a12_b41.assemble ArtinGaloisProofs.a12_b41.conjInv ArtinGaloisProofs.a12_b41.eigenvalue_bound_holds ArtinGaloisProofs.a12_b41.nearInv
-    (ArtinGaloisProofs.a12_b41.starEx ArtinGaloisProofs.a12_b41.galConj (ArtinGaloisProofs.a12_b41.cDual ArtinGaloisProofs.a12_b41.dualRootsConjugateOfSmall_holds))

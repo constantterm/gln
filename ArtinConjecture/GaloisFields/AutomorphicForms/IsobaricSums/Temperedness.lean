@@ -1,5 +1,0 @@
-import ArtinConjecture.GaloisFields.AutomorphicForms.IsobaricSums.IntegralExponents
-set_option autoImplicit false
-namespace ArtinGalois.BaseChangeLemmaOfInputs
-theorem ramanujanSupercuspidalOfLLC_holds : RamanujanSupercuspidalOfLLC := ArtinGaloisProofs.RamanujanSupercuspidalIntegralExponents.ramanujanSupercuspidalOfLLC_holds'
-end ArtinGalois.BaseChangeLemmaOfInputs

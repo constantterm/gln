@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.Orbits.NoncontributingOrbit
-import ArtinConjecture.GaloisFields.TraceFormula.OrbitVanishing.Main
-import ArtinConjecture.GaloisFields.Adeles.UnipotentStabilizer.Unimodular
-set_option autoImplicit false
-
-theorem ArtinGalois.AutomorphicHeckeAnalysis.OBad.hVan_holds : ArtinGalois.AutomorphicHeckeAnalysis.OBad.NoncontributingOrbitVanishing₂ :=
-  ArtinGalois.AutomorphicHeckeAnalysis.OBd.noncontributing_orbit_vanishes ArtinGalois.AutomorphicHeckeAnalysis.OBd.stabUni_holds

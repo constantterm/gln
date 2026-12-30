@@ -1,6 +1,0 @@
-import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureRankOne.NormRelationFromUniqueness
-import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureRankOne.UniquenessSigma
-set_option autoImplicit false
-
-theorem ArtinAllFieldsProofs.C.KatzMeasureRankOne.katzNormRelationSigma_holds : ArtinAllFieldsProofs.C.KatzMeasureRankOne.KatzNormRelationSigma :=
-  ArtinAllFieldsLemmas.KatzNormRamifiedPlaces.katzNormRelationSigma_of_uniqueness ArtinAllFieldsProofs.C.KatzMeasureRankOne.uniqueF_holds

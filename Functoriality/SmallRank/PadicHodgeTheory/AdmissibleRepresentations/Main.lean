@@ -1,2 +1,0 @@
-import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.Main02
-import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.MainTheorems

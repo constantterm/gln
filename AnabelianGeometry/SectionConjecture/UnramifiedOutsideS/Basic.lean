@@ -1,1 +1,0 @@
-import AnabelianGeometry.SectionConjecture.UnramifiedOutsideS.InertiaAndRamification

@@ -1,4 +1,0 @@
-import ArtinConjecture.GaloisFields.TraceFormula.OrbitBoundedness.SecondBlockBound
-set_option autoImplicit false
-
-theorem ArtinGalois.EllipticWhittakerLocal.xOrbBddY2_holds : ArtinGalois.EllipticWhittakerLocal.XOrbBddY2 := ArtinGaloisProofs.OrbitMatrixBounds.main

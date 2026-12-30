@@ -1,5 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.LocalMeans.UniquenessFixedParameters
-set_option autoImplicit false
-namespace ArtinGalois.AutomorphicHeckeAnalysis.LocalUniquenessRestated
-def LocUniqP : Prop := ArtinGalois.AutomorphicHeckeAnalysis.LocalMeanUniquenessFixedData.LocUniq'
-end ArtinGalois.AutomorphicHeckeAnalysis.LocalUniquenessRestated

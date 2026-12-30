@@ -1,2 +1,0 @@
-import ArtinConjecture.SolubleLayers.FittingIdeals.Points.NeumannLemma
-import ArtinConjecture.SolubleLayers.FittingIdeals.Points.Codimension

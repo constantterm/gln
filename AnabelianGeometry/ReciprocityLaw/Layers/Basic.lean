@@ -1,3 +1,0 @@
-import AnabelianGeometry.ReciprocityLaw.Layers.Existence
-import AnabelianGeometry.ReciprocityLaw.Layers.Completions
-import AnabelianGeometry.ReciprocityLaw.Layers.Homology

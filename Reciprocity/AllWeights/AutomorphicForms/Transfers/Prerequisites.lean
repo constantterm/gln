@@ -1,2 +1,0 @@
-import Functoriality.SmallRank.Statements.Functoriality.MainTheorems
-import Functoriality.SmallRank.Statements.SolubleTransfers.NonNormalExtensions

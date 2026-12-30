@@ -1,8 +1,0 @@
-import Functoriality.Statements.RealGroups.LanglandsQuotients.InfinitePlaces
-import Functoriality.Statements.RealGroups.LanglandsQuotients.DataUnique
-import Functoriality.Statements.RealGroups.LanglandsQuotients.SumOfImages
-import Functoriality.Statements.AutomorphicForms.InducedModules.SmoothFiniteFunctions
-import Functoriality.Statements.Adeles.ParabolicSubgroups.PlaceRestriction
-namespace InducedModule
-theorem infinitePlaceParameterUnique_holds : InfinitePlaceParameterUnique := parameterUniquenessImplication_holds flat principalSeriesFinitelyGenerated_holds matrixCoefficientLinkage_holds uqLoc (quotientMapImplication_holds finC placeStructure_holds)
-end InducedModule

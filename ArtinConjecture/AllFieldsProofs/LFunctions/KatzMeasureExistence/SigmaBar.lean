@@ -1,6 +1,0 @@
-import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureExistence.Sigma
-import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureExistence.SigmaBarFromSigma
-set_option autoImplicit false
-
-theorem ArtinAllFieldsProofs.C.KatzMeasureRankOne.katzInterpolationSigmaBar_holds : ArtinAllFieldsProofs.C.KatzMeasureRankOne.KatzInterpolationSigmaBar :=
-  ArtinAllFieldsLemmas.KatzSigmaBarFromSigma.katzInterpolationSigmaBar_of_sigma ArtinAllFieldsProofs.C.KatzMeasureRankOne.katzInterpolationSigma_holds

@@ -1,6 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.SpectralDecomposition.HeckeOperatorsL2
-import ArtinConjecture.GaloisFields.Statements.PairingFiniteness.PairingForms
-set_option autoImplicit false
-namespace ArtinGalois.ConditionalImplications
-def SpectralFinitenessOfPairingFinite : Prop := ArtinGalois.AutomorphicHeckeAnalysis.PairingFormFiniteness.PairFin → ArtinGalois.ConditionalImplications.XFin2
-end ArtinGalois.ConditionalImplications

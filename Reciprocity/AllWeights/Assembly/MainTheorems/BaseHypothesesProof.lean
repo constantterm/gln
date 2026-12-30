@@ -1,7 +1,0 @@
-import Reciprocity.AllWeights.Assembly.MainTheorems.BaseHypotheses
-import Functoriality.SmallRank.Assembly.SolubleTransfers.SolubleRadical
-import Functoriality.SmallRank.GaloisRepresentations.Polarisable.Main
-import Functoriality.SmallRank.PadicGroups.LocalLanglands.MainTheorems
-import Functoriality.SmallRank.EllipticCurves.HasseWeil.Main
-
-theorem ReciprocityAllWeights.base : ReciprocityAllWeights.ReciprocityHypotheses := ⟨SolubleTowers.towers, UnitaryTraceFormula.galWeak, LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal, LocalLanglandsCorrespondence.Top.theoremC, TotallyRealModularity.modFld, TotallyRealModularity.localFactorNonIntegralJ_holds⟩

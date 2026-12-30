@@ -1,8 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.RamifiedPlaces.InertialTypes
-import ArtinConjecture.GaloisFields.LocalFields.InertialTypes.BoundedConductorFiniteness
-set_option autoImplicit false
-
-theorem ArtinGalois.InertialFinitenessGaloisExt.finiteInertialTypesOfGaloisExt_holds : ArtinGalois.InertialFinitenessGaloisExt.FiniteInertialTypesOfGaloisExt := by
-  unfold ArtinGalois.InertialFinitenessGaloisExt.FiniteInertialTypesOfGaloisExt
-  intro h1 h2
-  exact ArtinGaloisProofs.InertiaFiniteCharacterSum.inertiaFiniteCharacterSum_of h1 h2

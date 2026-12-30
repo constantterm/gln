@@ -1,2 +1,0 @@
-import GaussianModel.FormsAsCovers.ShtukaGraph.RankOneUnits.RadialExponents.SplitPrimeProduct
-import GaussianModel.FormsAsCovers.ShtukaGraph.RankOneUnits.RadialExponents.FrobeniusSplitPrimes
