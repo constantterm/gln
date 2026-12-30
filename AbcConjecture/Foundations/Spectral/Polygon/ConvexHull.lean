@@ -1,6 +1,6 @@
 module
 
-public import AbcConjecture.Foundations.Tiling.SupportFunction.CircleIntegrals
+public import AbcConjecture.Foundations.Tiling.SupportFunction.Hausdorff
 
 @[expose] public section
 
@@ -9,28 +9,12 @@ noncomputable section
 namespace AbcFoundations.Spectral.Polygon
 open Tiling Tiling.SupportFunction
 
-private theorem exists_angle (f : E2 →L[ℝ] ℝ) : ∃ r θ : ℝ, 0 ≤ r ∧ ∀ p, f p = r * dirForm θ p := by
-  let z : ℂ := ⟨f !₂[1, 0], f !₂[0, 1]⟩
-  refine ⟨‖z‖, z.arg, norm_nonneg z, fun p => ?_⟩
-  have hp : p = p 0 • !₂[1, 0] + p 1 • !₂[0, 1] := by
-    ext i
-    fin_cases i <;> simp
-  have h0 : ‖z‖ * cos z.arg = f !₂[1, 0] := Complex.norm_mul_cos_arg z
-  have h1 : ‖z‖ * sin z.arg = f !₂[0, 1] := Complex.norm_mul_sin_arg z
-  conv_lhs => rw [hp]
-  rw [map_add, map_smul, map_smul, ← h0, ← h1, dirForm, smul_eq_mul, smul_eq_mul]
-  ring
-
 theorem mem_convexHull_of_dirForm {K : Set E2} (hK : K.Finite) {p : E2}
     (h : ∀ θ, ∃ q ∈ K, dirForm θ p ≤ dirForm θ q) : p ∈ convexHull ℝ K := by
-  by_contra hp
-  obtain ⟨f, u, hf, hu⟩ :=
-    geometric_hahn_banach_closed_point (convex_convexHull ℝ K) (hK.isCompact_convexHull ℝ).isClosed hp
-  obtain ⟨r, θ, hr, hθ⟩ := exists_angle f
+  apply mem_of_dirForm (hK.isCompact_convexHull ℝ).isClosed (convex_convexHull ℝ K)
+  intro θ
   obtain ⟨q, hq, hpq⟩ := h θ
-  have := hf q (subset_convexHull ℝ K hq)
-  rw [hθ] at this hu
-  linarith [mul_le_mul_of_nonneg_left hpq hr]
+  exact ⟨q, subset_convexHull ℝ K hq, hpq⟩
 
 theorem continuous_variation (n : ℕ) (e : ℕ → E2) : Continuous fun θ => ∑ i ∈ range n, |dirForm θ (e i)| :=
   continuous_finsetSum _ fun i _ => (continuous_dirForm (e i)).abs
